@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from '../components/ThemeToggle';
 
@@ -9,6 +10,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const isRegister = mode === 'register';
@@ -98,10 +100,11 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           </div>
           <div>
             <label className="label" htmlFor="password">Password</label>
+            <div className="relative">
             <input
               id="password"
-              className="input"
-              type="password"
+              className="input pr-12"
+              type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={isRegister ? 'At least 6 characters' : '••••••••'}
@@ -109,6 +112,16 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               minLength={isRegister ? 6 : undefined}
               autoComplete={isRegister ? 'new-password' : 'current-password'}
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              title={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-ink-400 transition hover:text-white"
+            >
+              {showPassword ? <EyeOff className="h-[18px] w-[18px]" strokeWidth={1.6} /> : <Eye className="h-[18px] w-[18px]" strokeWidth={1.6} />}
+            </button>
+            </div>
           </div>
           {error && <p className="rounded-xl border border-stop/30 bg-stop/10 px-4 py-3 text-sm text-stop-soft">{error}</p>}
           <button className="btn-primary !mt-6 w-full" disabled={busy}>
