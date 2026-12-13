@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  bio          String    @default("")
+  age          Int?
+  gender       String?
+  lookingFor   String?
+  city         String    @default("")
+  interests    String[]  @default([])
+  avatarUrl    String?
+  lastSeen     DateTime  @default(now())
+  createdAt    DateTime  @default(now())
+  callsMade    CallLog[] @relation("caller")
+  callsGot     CallLog[] @relation("callee")
+  sent         Message[] @relation("sender")
+  received     Message[] @relation("receiver")
+}
+
+/// Backup chat: used only while Wibe Chat's chat service is unavailable
+model Message {
+  id             Int       @id @default(autoincrement())
+  senderId       String
+  receiverId     String
+  sender         User      @relation("sender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver       User      @relation("receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  content        String    @default("")
+  attachmentUrl  String?
+  attachmentName String?
+  attachmentType String?
+  createdAt      DateTime  @default(now())
+  readAt         DateTime?
+
+  @@index([senderId, receiverId, id])
+  @@index([receiverId, readAt])
+}
+
+model CallLog {
+  id         String    @id @default(cuid())
+  room       String    @unique
+  type       String // audio | video
+  status     String // ringing | completed | missed | rejected | cancelled | busy | unavailable
+  callerId   String
+  calleeId   String
+  caller     User      @relation("caller", fields: [callerId], references: [id], onDelete: Cascade)
+  callee     User      @relation("callee", fields: [calleeId], references: [id], onDelete: Cascade)
+  startedAt  DateTime  @default(now())
+  answeredAt DateTime?
+  endedAt    DateTime?
+  duration   Int? // seconds
+
+  @@index([callerId])
+  @@index([calleeId])
+}
