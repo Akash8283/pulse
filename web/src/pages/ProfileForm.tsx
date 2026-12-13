@@ -13,10 +13,10 @@ const GENDERS: [NonNullable<User['gender']>, string][] = [
   ['other', 'Other'],
 ];
 const LOOKING: [NonNullable<User['lookingFor']>, string][] = [
-  ['dating', '💘 Dating'],
-  ['friends', '🤝 Friends'],
-  ['chat', '💬 Just chat'],
-  ['networking', '💼 Networking'],
+  ['dating', 'Dating'],
+  ['friends', 'Friends'],
+  ['chat', 'Just chatting'],
+  ['networking', 'Networking'],
 ];
 const INTERESTS = ['Music', 'Travel', 'Movies', 'Food', 'Fitness', 'Gaming', 'Books', 'Art', 'Tech', 'Cricket', 'Football', 'Photography', 'Dance', 'Coffee', 'Pets', 'Nature'];
 
@@ -70,16 +70,16 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-6 px-5 pb-10">
+    <form onSubmit={submit} className="space-y-7 px-5 pb-12">
       <div className="flex flex-col items-center gap-3 pt-2">
         <button type="button" onClick={() => fileRef.current?.click()} className="group relative" aria-label="Change photo">
           <Avatar user={{ name: form.name || '?', avatarUrl: form.avatarUrl }} size="lg" showStatus={false} />
-          <span className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 shadow-glow transition group-hover:scale-110">
-            <Camera className="h-4 w-4" />
+          <span className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink-950 bg-white text-ink-950 transition group-hover:scale-105">
+            <Camera className="h-3.5 w-3.5" strokeWidth={1.8} />
           </span>
         </button>
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => pickPhoto(e.target.files?.[0])} />
-        <span className="text-xs text-ink-400">Tap to {form.avatarUrl ? 'change' : 'add'} your photo</span>
+        <span className="text-xs text-ink-600">Tap to {form.avatarUrl ? 'change' : 'add'} your photo</span>
       </div>
 
       <div className="grid grid-cols-3 gap-3">
@@ -123,7 +123,7 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
       <div>
         <label className="label" htmlFor="bio">About me</label>
         <textarea id="bio" className="input min-h-[90px] resize-none" maxLength={300} value={form.bio} onChange={(e) => set('bio', e.target.value)} placeholder="A line or two that sounds like you" />
-        <div className="mt-1 text-right text-[11px] text-ink-400">{form.bio.length}/300</div>
+        <div className="mt-1.5 text-right text-[11px] tabular-nums text-ink-600">{form.bio.length}/300</div>
       </div>
 
       <div>
@@ -146,8 +146,8 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
         </div>
       </div>
 
-      {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-      {saved && <p className="rounded-xl bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">Profile saved.</p>}
+      {error && <p className="rounded-xl border border-stop/30 bg-stop/10 px-4 py-3 text-sm text-[#e8a49d]">{error}</p>}
+      {saved && <p className="rounded-xl border border-go/30 bg-go/10 px-4 py-3 text-sm text-[#9fd0b6]">Profile saved.</p>}
       <button className="btn-primary w-full" disabled={busy}>
         {busy ? 'Saving…' : onboarding ? 'Continue' : 'Save profile'}
       </button>

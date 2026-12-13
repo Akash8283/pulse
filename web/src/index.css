@@ -14,35 +14,44 @@ body,
 
 body {
   @apply bg-ink-950 font-sans text-white antialiased;
-  background-image: radial-gradient(60rem 40rem at 10% -10%, rgba(255, 79, 139, 0.12), transparent 60%),
-    radial-gradient(50rem 40rem at 110% 10%, rgba(139, 92, 246, 0.14), transparent 60%);
-  background-attachment: fixed;
+  font-feature-settings: 'ss01', 'cv11';
+  letter-spacing: -0.005em;
+}
+
+::selection {
+  @apply bg-brand-500/30;
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition duration-200 active:scale-[.985] disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-primary {
-    @apply btn bg-gradient-to-r from-brand-500 to-grape-500 text-white shadow-glow hover:brightness-110;
+    @apply btn bg-white text-ink-950 hover:bg-[#e6e0d6];
   }
   .btn-ghost {
-    @apply btn bg-ink-800 text-ink-300 hover:bg-ink-700 hover:text-white;
+    @apply btn border border-ink-700 bg-transparent text-ink-300 hover:border-ink-600 hover:text-white;
   }
   .input {
-    @apply w-full rounded-2xl border border-ink-700 bg-ink-900 px-4 py-3 text-sm text-white placeholder:text-ink-400 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/25;
+    @apply w-full rounded-xl border border-ink-800 bg-ink-900 px-4 py-3 text-[15px] text-white placeholder:text-ink-600 outline-none transition duration-200 hover:border-ink-700 focus:border-ink-400;
   }
   .label {
-    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-400;
+    @apply mb-2 block text-[13px] font-medium text-ink-300;
   }
   .card {
-    @apply rounded-3xl border border-white/5 bg-ink-900/80 backdrop-blur;
+    @apply rounded-2xl border border-white/[0.06] bg-ink-900;
   }
   .chip {
-    @apply rounded-full border border-ink-700 px-3 py-1.5 text-xs font-medium text-ink-300 transition;
+    @apply rounded-full border border-ink-700 px-3.5 py-1.5 text-[13px] text-ink-300 transition duration-200 hover:border-ink-600 hover:text-white;
   }
   .chip-on {
-    @apply border-brand-500 bg-brand-500/15 text-brand-400;
+    @apply border-white bg-white text-ink-950 hover:border-white hover:text-ink-950;
+  }
+  .icon-btn {
+    @apply flex h-10 w-10 items-center justify-center rounded-full text-ink-300 transition duration-200 hover:bg-white/[0.06] hover:text-white;
+  }
+  .page-title {
+    @apply font-display text-[38px] font-normal leading-none tracking-[-0.01em];
   }
 }
 
@@ -54,7 +63,7 @@ body {
   @apply underline underline-offset-2;
 }
 .msg-html code {
-  @apply rounded bg-black/30 px-1 py-0.5 text-[0.85em];
+  @apply rounded bg-black/20 px-1 py-0.5 text-[0.85em];
 }
 .msg-html img {
   display: none;

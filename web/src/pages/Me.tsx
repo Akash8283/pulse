@@ -8,11 +8,11 @@ export function Me() {
   return (
     <div>
       <PageHeader
-        title="Your profile"
+        title="Profile"
         subtitle={user!.email}
         right={
-          <button onClick={logout} className="btn-ghost px-3 py-2 text-xs">
-            <LogOut className="h-4 w-4" /> Log out
+          <button onClick={logout} className="btn-ghost h-9 px-4 text-[13px]">
+            <LogOut className="h-3.5 w-3.5" strokeWidth={1.6} /> Log out
           </button>
         }
       />
@@ -24,7 +24,7 @@ export function Me() {
 export function Setup() {
   return (
     <div className="mx-auto max-w-lg">
-      <PageHeader title="Set up your profile" subtitle="A photo and a few details help people say hi" />
+      <PageHeader title="About you" subtitle="A photo and a few details make it easier to say hi." />
       <ProfileForm onboarding />
     </div>
   );

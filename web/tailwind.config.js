@@ -3,18 +3,26 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+      fontFamily: {
+        sans: ['Geist', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+      },
       colors: {
-        ink: { 950: '#0b0a12', 900: '#13111d', 850: '#1a1726', 800: '#221e31', 700: '#2e2942', 600: '#463f60', 400: '#8d85a8', 300: '#b3acc9' },
-        brand: { 400: '#ff7aa8', 500: '#ff4f8b', 600: '#e83a76' },
-        grape: { 400: '#a78bfa', 500: '#8b5cf6' },
+        // Warm neutrals: near-black to stone. "white" is a soft paper white, never pure #fff.
+        white: '#f3efe8',
+        ink: { 950: '#0d0c0b', 900: '#151412', 850: '#1b1a17', 800: '#23211e', 700: '#302d29', 600: '#4b4742', 400: '#8e8981', 300: '#b8b2a8' },
+        // One accent: muted brass, used sparingly
+        brand: { 400: '#dcc196', 500: '#c9a46a', 600: '#a8854f' },
+        grape: { 400: '#dcc196', 500: '#c9a46a' },
+        go: '#4c9a74',
+        stop: '#c8493f',
       },
-      boxShadow: { glow: '0 10px 40px -10px rgba(255,79,139,.55)' },
+      boxShadow: { glow: '0 1px 2px rgba(0,0,0,.4)' },
       keyframes: {
-        ripple: { '0%': { transform: 'scale(1)', opacity: '.6' }, '100%': { transform: 'scale(2.2)', opacity: '0' } },
-        'slide-up': { '0%': { transform: 'translateY(16px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+        ripple: { '0%': { transform: 'scale(1)', opacity: '.35' }, '100%': { transform: 'scale(1.7)', opacity: '0' } },
+        'slide-up': { '0%': { transform: 'translateY(12px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
       },
-      animation: { ripple: 'ripple 1.8s ease-out infinite', 'slide-up': 'slide-up .25s ease-out' },
+      animation: { ripple: 'ripple 2.6s cubic-bezier(.2,.6,.3,1) infinite', 'slide-up': 'slide-up .3s cubic-bezier(.2,.7,.3,1)' },
     },
   },
   plugins: [],

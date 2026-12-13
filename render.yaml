@@ -1,0 +1,26 @@
+# Render Blueprint for the Pulse API (Express + Socket.IO needs an always-on server, not Vercel)
+services:
+  - type: web
+    name: pulse-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WIBECHAT_CHAT_API_KEY
+        sync: false
+      - key: WIBECHAT_CALL_API_KEY
+        sync: false
+      - key: WIBECHAT_WEBHOOK_SECRET
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false

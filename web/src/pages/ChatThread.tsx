@@ -50,7 +50,7 @@ function LocalAttachment({ att }: { att: UiAttachment }) {
 
 function WibeReadTick({ id }: { id: number }) {
   const { isRead } = useReadBy(id);
-  return isRead ? <CheckCheck className="h-3.5 w-3.5 text-sky-300" aria-label="Read" /> : <Check className="h-3.5 w-3.5" aria-label="Sent" />;
+  return isRead ? <CheckCheck className="h-3.5 w-3.5 text-brand-600" aria-label="Read" /> : <Check className="h-3.5 w-3.5" aria-label="Sent" />;
 }
 
 function Bubble({ m, onRetry }: { m: UiMessage; onRetry: () => void }) {
@@ -60,24 +60,24 @@ function Bubble({ m, onRetry }: { m: UiMessage; onRetry: () => void }) {
     if (m.pending) tick = <Clock className="h-3 w-3" aria-label="Sending" />;
     else if (m.failed) tick = null;
     else if (m.read === 'ask-wibe') tick = <WibeReadTick id={m.id} />;
-    else if (m.read === true) tick = <CheckCheck className="h-3.5 w-3.5 text-sky-300" aria-label="Read" />;
+    else if (m.read === true) tick = <CheckCheck className="h-3.5 w-3.5 text-brand-600" aria-label="Read" />;
     else tick = <Check className="h-3.5 w-3.5" aria-label="Sent" />;
   }
   return (
     <div className={`flex ${m.mine ? 'justify-end' : 'justify-start'}`}>
       <div
-        className={`max-w-[78%] rounded-3xl px-4 py-2 text-[15px] leading-snug ${
-          m.mine ? 'rounded-br-lg bg-gradient-to-br from-brand-500 to-grape-500 text-white' : 'rounded-bl-lg bg-ink-800 text-white'
+        className={`max-w-[78%] rounded-[20px] px-3.5 py-2 text-[15px] leading-snug ${
+          m.mine ? 'rounded-br-md bg-white text-ink-950' : 'rounded-bl-md border border-white/[0.06] bg-ink-850 text-white'
         } ${m.failed ? 'opacity-60' : ''}`}
       >
         {m.attachments.map((a) => (a.wibeUri ? <WibeAttachment key={a.key} att={a} /> : <LocalAttachment key={a.key} att={a} />))}
         {m.html && <div className="msg-html break-words" dangerouslySetInnerHTML={{ __html: m.html }} />}
-        <div className={`mt-0.5 flex items-center justify-end gap-1 text-[10px] ${m.mine ? 'text-white/70' : 'text-ink-400'}`}>
+        <div className={`mt-0.5 flex items-center justify-end gap-1 text-[10px] ${m.mine ? 'text-ink-600' : 'text-ink-600'}`}>
           {time}
           {tick}
         </div>
         {m.failed && (
-          <button onClick={onRetry} className="mt-1 flex items-center gap-1 text-xs font-semibold text-red-200">
+          <button onClick={onRetry} className="mt-1 flex items-center gap-1 text-xs font-medium text-stop">
             <RotateCcw className="h-3 w-3" /> Not sent · Retry
           </button>
         )}
@@ -142,8 +142,8 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
         {!loading && messages.length === 0 && !error && (
           <div className="flex flex-col items-center py-14 text-center">
             <Avatar user={person} size="lg" />
-            <p className="mt-4 font-semibold">Start chatting with {person.name.split(' ')[0]}</p>
-            <p className="mt-1 text-sm text-ink-400">Say hi 👋, or skip the typing and call.</p>
+            <p className="mt-5 font-display text-2xl">Start chatting with {person.name.split(' ')[0]}</p>
+            <p className="mt-1 text-sm text-ink-400">Say hello, or skip the typing and call.</p>
           </div>
         )}
         {messages.map((m, i) => {
@@ -153,7 +153,7 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
             <Fragment key={m.key}>
               {newDay && (
                 <div className="py-3 text-center">
-                  <span className="rounded-full bg-ink-800 px-3 py-1 text-[11px] font-medium text-ink-300">{dayLabel(m.timestamp)}</span>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-600">{dayLabel(m.timestamp)}</span>
                 </div>
               )}
               <Bubble m={m} onRetry={() => m.localId && retry(m.localId)} />
@@ -162,19 +162,19 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
         })}
         {typing && (
           <div className="flex items-center gap-2 pt-1" aria-label={`${person.name} is typing`}>
-            <div className="flex gap-1 rounded-3xl rounded-bl-lg bg-ink-800 px-4 py-3">
+            <div className="flex gap-1 rounded-[20px] rounded-bl-md border border-white/[0.06] bg-ink-850 px-4 py-3">
               {[0, 1, 2].map((d) => (
-                <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-300" style={{ animationDelay: `${d * 0.15}s` }} />
+                <span key={d} className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink-400" style={{ animationDelay: `${d * 0.15}s` }} />
               ))}
             </div>
           </div>
         )}
       </div>
 
-      {sendError && <div className="bg-red-500/10 px-4 py-1.5 text-center text-xs text-red-300">{sendError}</div>}
-      <form onSubmit={submit} className="flex items-end gap-2 border-t border-white/5 bg-ink-900/90 px-3 py-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
-        <button type="button" onClick={() => fileRef.current?.click()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-300 hover:bg-white/5 hover:text-white" aria-label="Send a photo or file">
-          <Paperclip className="h-5 w-5" />
+      {sendError && <div className="border-t border-stop/20 bg-stop/10 px-4 py-2 text-center text-xs text-[#e8a49d]">{sendError}</div>}
+      <form onSubmit={submit} className="flex items-end gap-2 border-t border-white/[0.06] bg-ink-950 px-3 py-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
+        <button type="button" onClick={() => fileRef.current?.click()} className="icon-btn h-11 w-11 shrink-0" aria-label="Send a photo or file">
+          <Paperclip className="h-5 w-5" strokeWidth={1.6} />
         </button>
         <input ref={fileRef} type="file" hidden onChange={(e) => (attach(e.target.files?.[0]), (e.target.value = ''))} />
         <textarea
@@ -192,10 +192,10 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
           }}
           placeholder="Message…"
           aria-label="Message"
-          className="input max-h-32 min-h-[44px] flex-1 resize-none rounded-3xl py-2.5"
+          className="input max-h-32 min-h-[44px] flex-1 resize-none rounded-[22px] py-2.5"
         />
-        <button disabled={!text.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-grape-500 shadow-glow transition disabled:opacity-40 disabled:shadow-none" aria-label="Send">
-          <SendHorizonal className="h-5 w-5" />
+        <button disabled={!text.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-ink-950 transition hover:bg-[#e6e0d6] disabled:bg-ink-800 disabled:text-ink-600" aria-label="Send">
+          <SendHorizonal className="h-[18px] w-[18px]" strokeWidth={1.8} />
         </button>
       </form>
     </>
@@ -221,23 +221,23 @@ export function ChatThread() {
   if (!p) return <div className="p-10 text-center text-sm text-ink-400">{peopleLoading ? 'Loading…' : 'This person is not available.'}</div>;
 
   return (
-    <div className="fixed inset-0 z-20 mx-auto flex max-w-lg flex-col border-x border-white/5 bg-ink-950">
-      <header className="flex items-center gap-3 border-b border-white/5 bg-ink-900/90 px-3 py-2.5 backdrop-blur">
-        <button onClick={() => navigate(-1)} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/5" aria-label="Back">
-          <ArrowLeft className="h-5 w-5" />
+    <div className="fixed inset-0 z-20 mx-auto flex max-w-lg flex-col border-x border-white/[0.05] bg-ink-950">
+      <header className="flex items-center gap-2 border-b border-white/[0.06] bg-ink-950 px-2 py-2.5">
+        <button onClick={() => navigate(-1)} className="icon-btn" aria-label="Back">
+          <ArrowLeft className="h-5 w-5" strokeWidth={1.6} />
         </button>
         <button onClick={() => navigate(`/u/${p.id}`)} className="flex min-w-0 flex-1 items-center gap-3 text-left">
           <Avatar user={p} size="sm" />
           <div className="min-w-0">
-            <div className="truncate font-semibold">{p.name}</div>
-            <div className={`truncate text-xs ${p.online ? 'text-emerald-400' : 'text-ink-400'}`}>{p.online ? 'Online' : lastSeenText(p.lastSeen)}</div>
+            <div className="truncate text-[15px] font-medium">{p.name}</div>
+            <div className="truncate text-xs text-ink-400">{p.online ? 'Online' : lastSeenText(p.lastSeen)}</div>
           </div>
         </button>
-        <button onClick={() => startCall(p, 'audio')} className="flex h-10 w-10 items-center justify-center rounded-full text-ink-300 hover:bg-white/5 hover:text-emerald-400" aria-label="Voice call">
-          <Phone className="h-5 w-5" />
+        <button onClick={() => startCall(p, 'audio')} className="icon-btn" aria-label="Voice call">
+          <Phone className="h-5 w-5" strokeWidth={1.6} />
         </button>
-        <button onClick={() => startCall(p, 'video')} className="flex h-10 w-10 items-center justify-center rounded-full text-ink-300 hover:bg-white/5 hover:text-grape-400" aria-label="Video call">
-          <Video className="h-5 w-5" />
+        <button onClick={() => startCall(p, 'video')} className="icon-btn" aria-label="Video call">
+          <Video className="h-5 w-5" strokeWidth={1.6} />
         </button>
       </header>
       {engine === 'wibe' ? (

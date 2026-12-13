@@ -17,8 +17,8 @@ function Timer({ since }: { since: number }) {
 function Ripple({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex items-center justify-center">
-      <span className="absolute h-32 w-32 animate-ripple rounded-full bg-brand-500/30" />
-      <span className="absolute h-32 w-32 animate-ripple rounded-full bg-grape-500/30 [animation-delay:.9s]" />
+      <span className="absolute h-32 w-32 animate-ripple rounded-full border border-white/25" />
+      <span className="absolute h-32 w-32 animate-ripple rounded-full border border-white/25 [animation-delay:1.3s]" />
       {children}
     </div>
   );
@@ -31,7 +31,7 @@ export function CallScreen() {
   if (call.phase === 'idle') {
     return notice ? (
       <div className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-        <div className="animate-slide-up rounded-full border border-white/10 bg-ink-800/95 px-5 py-2.5 text-sm font-medium shadow-xl backdrop-blur">
+        <div className="animate-slide-up rounded-full border border-white/[0.08] bg-ink-850 px-5 py-2.5 text-sm shadow-2xl shadow-black/50">
           {notice}
         </div>
       </div>
@@ -44,15 +44,15 @@ export function CallScreen() {
   if (call.phase === 'active') {
     return (
       <div className="fixed inset-0 z-50 flex flex-col bg-ink-950">
-        <div className="flex items-center gap-3 border-b border-white/5 px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3">
           <Avatar user={peer} size="xs" showStatus={false} />
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-semibold">{peer.name}</div>
-            <div className="flex items-center gap-1.5 text-xs text-emerald-400">
+            <div className="truncate text-sm font-medium">{peer.name}</div>
+            <div className="flex items-center gap-1.5 text-xs text-ink-400">
               <TypeIcon className="h-3 w-3" /> {type === 'video' ? 'Video call' : 'Voice call'} · <Timer since={call.startedAt} />
             </div>
           </div>
-          <button onClick={hangUp} className="flex h-10 items-center gap-2 rounded-full bg-red-500 px-4 text-sm font-semibold hover:bg-red-600">
+          <button onClick={hangUp} className="flex h-10 items-center gap-2 rounded-full bg-stop px-4 text-sm font-medium text-white transition hover:brightness-110">
             <PhoneOff className="h-4 w-4" /> End
           </button>
         </div>
@@ -61,7 +61,7 @@ export function CallScreen() {
             <Ripple>
               <Avatar user={peer} size="xl" showStatus={false} />
             </Ripple>
-            <div className="mt-4 text-2xl font-bold">{peer.name}</div>
+            <div className="mt-6 font-display text-4xl">{peer.name}</div>
           </div>
         )}
         <div className={type === 'audio' ? 'pulse-audio-room mt-auto' : 'min-h-0 flex-1'}>
@@ -89,18 +89,18 @@ export function CallScreen() {
           : 'Calling…';
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-gradient-to-b from-ink-900 via-ink-950 to-black px-6 py-8 sm:py-14">
-      <div className="flex items-center gap-2 rounded-full bg-white/5 px-4 py-1.5 text-xs font-medium text-ink-300">
-        <TypeIcon className="h-3.5 w-3.5" /> Pulse {type === 'video' ? 'video' : 'voice'} call
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-ink-950 px-6 py-8 sm:py-14">
+      <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-ink-600">
+        <TypeIcon className="h-3.5 w-3.5" strokeWidth={1.6} /> Pulse {type === 'video' ? 'video' : 'voice'} call
       </div>
 
-      <div className="flex flex-col items-center gap-6">
+      <div className="flex flex-col items-center gap-8">
         <Ripple>
           <Avatar user={peer} size="xl" showStatus={false} />
         </Ripple>
         <div className="text-center">
-          <div className="text-3xl font-bold">{peer.name}</div>
-          <div className="mt-2 text-sm text-ink-300">{status}</div>
+          <div className="font-display text-5xl leading-none">{peer.name}</div>
+          <div className="mt-3 text-sm text-ink-400">{status}</div>
         </div>
       </div>
 
@@ -110,21 +110,21 @@ export function CallScreen() {
             <button
               onClick={reject}
               aria-label="Decline"
-              className="flex h-16 w-16 items-center justify-center rounded-full bg-red-500 shadow-lg shadow-red-500/30 transition hover:bg-red-600 active:scale-95"
+              className="flex h-16 w-16 items-center justify-center rounded-full bg-stop text-white transition hover:brightness-110 active:scale-95"
             >
-              <PhoneOff className="h-7 w-7" />
+              <PhoneOff className="h-6 w-6" strokeWidth={1.8} />
             </button>
-            <span className="text-xs text-ink-300">Decline</span>
+            <span className="text-xs text-ink-400">Decline</span>
           </div>
           <div className="flex flex-col items-center gap-2">
             <button
               onClick={accept}
               aria-label="Accept"
-              className="flex h-16 w-16 animate-bounce items-center justify-center rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/30 transition hover:bg-emerald-600 active:scale-95"
+              className="flex h-16 w-16 items-center justify-center rounded-full bg-go text-white transition hover:brightness-110 active:scale-95"
             >
-              {type === 'video' ? <Video className="h-7 w-7" /> : <Phone className="h-7 w-7" />}
+              {type === 'video' ? <Video className="h-6 w-6" strokeWidth={1.8} /> : <Phone className="h-6 w-6" strokeWidth={1.8} />}
             </button>
-            <span className="text-xs text-ink-300">Accept</span>
+            <span className="text-xs text-ink-400">Accept</span>
           </div>
         </div>
       ) : (
@@ -132,11 +132,11 @@ export function CallScreen() {
           <button
             onClick={hangUp}
             aria-label="Cancel call"
-            className="flex h-16 w-16 items-center justify-center rounded-full bg-red-500 shadow-lg shadow-red-500/30 transition hover:bg-red-600 active:scale-95"
+            className="flex h-16 w-16 items-center justify-center rounded-full bg-stop text-white transition hover:brightness-110 active:scale-95"
           >
-            <PhoneOff className="h-7 w-7" />
+            <PhoneOff className="h-6 w-6" strokeWidth={1.8} />
           </button>
-          <span className="text-xs text-ink-300">{call.phase === 'connecting' ? 'Hang up' : 'Cancel'}</span>
+          <span className="text-xs text-ink-400">{call.phase === 'connecting' ? 'Hang up' : 'Cancel'}</span>
         </div>
       )}
     </div>

@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Heart, MessageCircle, Video } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
@@ -33,57 +32,72 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-full max-w-md flex-col justify-center px-6 py-10">
-      <div className="mb-10 text-center">
-        <img src="/pulse.svg" alt="" className="mx-auto h-16 w-16 rounded-2xl shadow-glow" />
-        <h1 className="mt-5 text-4xl font-extrabold tracking-tight">
-          Find your <span className="bg-gradient-to-r from-brand-400 to-grape-400 bg-clip-text text-transparent">pulse</span>
-        </h1>
-        <p className="mt-2 text-sm text-ink-300">Meet new people. Chat, then hear their voice or see their smile.</p>
-        <div className="mt-5 flex justify-center gap-5 text-xs text-ink-400">
-          <span className="flex items-center gap-1.5"><MessageCircle className="h-4 w-4 text-brand-400" /> Live chat</span>
-          <span className="flex items-center gap-1.5"><Video className="h-4 w-4 text-grape-400" /> HD calls</span>
-          <span className="flex items-center gap-1.5"><Heart className="h-4 w-4 text-brand-400" /> Real people</span>
-        </div>
+    <div className="mx-auto flex min-h-[100dvh] max-w-[400px] flex-col px-6 py-10">
+      <div className="flex items-center gap-2.5">
+        <img src="/pulse.svg" alt="" className="h-8 w-8 rounded-lg" />
+        <span className="text-[15px] font-medium tracking-tight">Pulse</span>
       </div>
 
-      <form onSubmit={submit} className="card space-y-4 p-6">
-        <h2 className="text-lg font-bold">{isRegister ? 'Create your account' : 'Welcome back'}</h2>
-        {isRegister && (
-          <div>
-            <label className="label" htmlFor="name">Your name</label>
-            <input id="name" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Asha" required minLength={2} autoComplete="name" />
-          </div>
-        )}
-        <div>
-          <label className="label" htmlFor="email">Email</label>
-          <input id="email" className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required autoComplete="email" />
-        </div>
-        <div>
-          <label className="label" htmlFor="password">Password</label>
-          <input
-            id="password"
-            className="input"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder={isRegister ? 'At least 6 characters' : 'Your password'}
-            required
-            minLength={isRegister ? 6 : undefined}
-            autoComplete={isRegister ? 'new-password' : 'current-password'}
-          />
-        </div>
-        {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-        <button className="btn-primary w-full" disabled={busy}>
-          {busy ? 'Please wait…' : isRegister ? 'Create account' : 'Sign in'}
-        </button>
-        <p className="text-center text-sm text-ink-400">
-          {isRegister ? 'Already have an account? ' : 'New to Pulse? '}
-          <Link to={isRegister ? '/login' : '/register'} className="font-semibold text-brand-400 hover:underline">
-            {isRegister ? 'Sign in' : 'Create an account'}
-          </Link>
+      <div className="flex flex-1 flex-col justify-center py-12">
+        <h1 className="font-display text-[52px] leading-[0.95] tracking-[-0.02em]">
+          {isRegister ? (
+            <>
+              Meet someone
+              <br />
+              <em className="text-brand-400">worth</em> calling.
+            </>
+          ) : (
+            <>
+              Welcome
+              <br />
+              <em className="text-brand-400">back.</em>
+            </>
+          )}
+        </h1>
+        <p className="mt-4 max-w-[30ch] text-[15px] leading-relaxed text-ink-400">
+          {isRegister
+            ? 'Start with a conversation. When it feels right, hear their voice or see their face.'
+            : 'Sign in to pick up your conversations where you left them.'}
         </p>
-      </form>
+
+        <form onSubmit={submit} className="mt-10 space-y-4">
+          {isRegister && (
+            <div>
+              <label className="label" htmlFor="name">Name</label>
+              <input id="name" className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your first name" required minLength={2} autoComplete="name" />
+            </div>
+          )}
+          <div>
+            <label className="label" htmlFor="email">Email</label>
+            <input id="email" className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required autoComplete="email" />
+          </div>
+          <div>
+            <label className="label" htmlFor="password">Password</label>
+            <input
+              id="password"
+              className="input"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder={isRegister ? 'At least 6 characters' : '••••••••'}
+              required
+              minLength={isRegister ? 6 : undefined}
+              autoComplete={isRegister ? 'new-password' : 'current-password'}
+            />
+          </div>
+          {error && <p className="rounded-xl border border-stop/30 bg-stop/10 px-4 py-3 text-sm text-[#e8a49d]">{error}</p>}
+          <button className="btn-primary !mt-6 w-full" disabled={busy}>
+            {busy ? 'One moment…' : isRegister ? 'Create account' : 'Sign in'}
+          </button>
+        </form>
+      </div>
+
+      <p className="text-center text-sm text-ink-400">
+        {isRegister ? 'Already a member? ' : 'New to Pulse? '}
+        <Link to={isRegister ? '/login' : '/register'} className="text-white underline decoration-ink-600 underline-offset-4 transition hover:decoration-white">
+          {isRegister ? 'Sign in' : 'Create an account'}
+        </Link>
+      </p>
     </div>
   );
 }

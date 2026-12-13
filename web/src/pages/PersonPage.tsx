@@ -5,7 +5,7 @@ import { useCall } from '../context/CallContext';
 import { Avatar } from '../components/Avatar';
 import { lastSeenText } from '../lib/format';
 
-const LOOKING_LABEL = { dating: '💘 Dating', friends: '🤝 Friends', chat: '💬 Just chat', networking: '💼 Networking' };
+const LOOKING_LABEL = { dating: 'Dating', friends: 'Friends', chat: 'Just chatting', networking: 'Networking' };
 
 export function PersonPage() {
   const { id } = useParams();
@@ -20,56 +20,59 @@ export function PersonPage() {
 
   return (
     <div className="pb-10">
-      <div className="relative h-56 bg-gradient-to-br from-brand-500/40 via-grape-500/30 to-ink-950">
-        <button onClick={() => navigate(-1)} className="absolute left-4 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur" aria-label="Back">
+      <div className="relative h-28">
+        <button onClick={() => navigate(-1)} className="icon-btn absolute left-3 top-5" aria-label="Back">
           <ArrowLeft className="h-5 w-5" />
         </button>
       </div>
-      <div className="-mt-16 flex flex-col items-center px-5 text-center">
-        <div className="rounded-full border-4 border-ink-950">
+      <div className="flex flex-col items-center px-5 text-center">
+        <div>
           <Avatar user={p} size="xl" />
         </div>
-        <h1 className="mt-3 text-2xl font-extrabold">
+        <h1 className="mt-5 font-display text-[40px] leading-none">
           {p.name}
-          {p.age ? <span className="font-medium text-ink-300">, {p.age}</span> : null}
+          {p.age ? <span className="text-ink-400">, {p.age}</span> : null}
         </h1>
-        <div className={`mt-1 text-sm ${p.online ? 'text-emerald-400' : 'text-ink-400'}`}>{p.online ? '● Online now' : lastSeenText(p.lastSeen)}</div>
+        <div className="mt-3 flex items-center gap-1.5 text-sm text-ink-400">
+          {p.online && <span className="h-1.5 w-1.5 rounded-full bg-go" />}
+          {p.online ? 'Online now' : lastSeenText(p.lastSeen)}
+        </div>
         {p.city && (
-          <div className="mt-1 flex items-center gap-1 text-sm text-ink-300">
+          <div className="mt-1 flex items-center gap-1 text-sm text-ink-400">
             <MapPin className="h-3.5 w-3.5" /> {p.city}
           </div>
         )}
 
-        <div className="mt-6 flex gap-4">
-          <button onClick={() => navigate(`/chat/${p.id}`)} className="flex h-14 w-14 items-center justify-center rounded-full bg-ink-800 hover:bg-ink-700" aria-label="Chat">
-            <MessageCircle className="h-6 w-6 text-brand-400" />
+        <div className="mt-7 flex gap-3">
+          <button onClick={() => navigate(`/chat/${p.id}`)} className="flex h-14 w-14 items-center justify-center rounded-full border border-ink-700 transition hover:border-ink-600 hover:bg-white/[0.04]" aria-label="Chat">
+            <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
           </button>
-          <button onClick={() => startCall(p, 'audio')} className="flex h-14 w-14 items-center justify-center rounded-full bg-ink-800 hover:bg-ink-700" aria-label="Voice call">
-            <Phone className="h-6 w-6 text-emerald-400" />
+          <button onClick={() => startCall(p, 'audio')} className="flex h-14 w-14 items-center justify-center rounded-full border border-ink-700 transition hover:border-ink-600 hover:bg-white/[0.04]" aria-label="Voice call">
+            <Phone className="h-5 w-5" strokeWidth={1.6} />
           </button>
-          <button onClick={() => startCall(p, 'video')} className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-grape-500 shadow-glow" aria-label="Video call">
-            <Video className="h-6 w-6" />
+          <button onClick={() => startCall(p, 'video')} className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink-950 transition hover:bg-[#e6e0d6]" aria-label="Video call">
+            <Video className="h-5 w-5" strokeWidth={1.6} />
           </button>
         </div>
       </div>
 
-      <div className="mt-8 space-y-4 px-5">
+      <div className="mt-10 space-y-3 px-5">
         {p.lookingFor && (
-          <div className="card p-4">
+          <div className="card p-5">
             <div className="label">Here for</div>
-            <div className="text-sm">{LOOKING_LABEL[p.lookingFor]}</div>
+            <div className="text-[15px]">{LOOKING_LABEL[p.lookingFor]}</div>
           </div>
         )}
-        <div className="card p-4">
+        <div className="card p-5">
           <div className="label">About</div>
-          <p className="whitespace-pre-line text-sm text-ink-300">{p.bio || `${p.name.split(' ')[0]} hasn't written a bio yet.`}</p>
+          <p className="whitespace-pre-line text-[15px] leading-relaxed text-ink-300">{p.bio || `${p.name.split(' ')[0]} hasn't written a bio yet.`}</p>
         </div>
         {p.interests.length > 0 && (
-          <div className="card p-4">
+          <div className="card p-5">
             <div className="label">Interests</div>
             <div className="flex flex-wrap gap-2">
               {p.interests.map((i) => (
-                <span key={i} className="chip chip-on">{i}</span>
+                <span key={i} className="chip">{i}</span>
               ))}
             </div>
           </div>
