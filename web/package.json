@@ -10,8 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@livekit/components-react": "^2.9.26",
     "@wibechat/core": "^1.4.0",
     "@wibechat/react": "^2.1.0",
+    "livekit-client": "^2.26.3",
     "lucide-react": "^1.89.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

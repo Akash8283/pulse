@@ -164,8 +164,13 @@ router.post('/calls/token', requireAuth, async (req: AuthedRequest, res) => {
 });
 
 router.get('/calls/history', requireAuth, async (req: AuthedRequest, res) => {
+  // Optional ?with=<userId>: only calls with that one person (for the chat thread)
+  const other = typeof req.query.with === 'string' ? req.query.with : null;
+  const me = req.userId!;
   const logs = await prisma.callLog.findMany({
-    where: { OR: [{ callerId: req.userId }, { calleeId: req.userId }], NOT: { status: 'ringing' } },
+    where: other
+      ? { OR: [{ callerId: me, calleeId: other }, { callerId: other, calleeId: me }], NOT: { status: 'ringing' } }
+      : { OR: [{ callerId: me }, { calleeId: me }], NOT: { status: 'ringing' } },
     include: { caller: true, callee: true },
     orderBy: { startedAt: 'desc' },
     take: 100,

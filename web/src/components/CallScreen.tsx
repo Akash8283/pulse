@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CallRoom } from '@wibechat/react';
+import { PulseCallRoom } from './PulseCallRoom';
 import { Mic, Phone, PhoneOff, Video } from 'lucide-react';
 import { useCall } from '../context/CallContext';
 import { duration } from '../lib/format';
@@ -24,6 +24,57 @@ function Ripple({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** The in-call screen. A voice call grows into a full video view as soon as anyone turns a camera on. */
+function ActiveCall() {
+  const { call, hangUp } = useCall();
+  const [cameraOn, setCameraOn] = useState(false);
+  const [deviceError, setDeviceError] = useState<string | null>(null);
+  if (call.phase !== 'active') return null;
+  const { peer, type } = call;
+  const TypeIcon = type === 'video' || cameraOn ? Video : Mic;
+  const showVideo = type === 'video' || cameraOn;
+  return (
+    <div className="fixed inset-0 z-50 flex flex-col bg-ink-950">
+      <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3">
+        <Avatar user={peer} size="xs" showStatus={false} />
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-sm font-medium">{peer.name}</div>
+          <div className="flex items-center gap-1.5 text-xs text-ink-400">
+            <TypeIcon className="h-3 w-3" /> {showVideo ? 'Video call' : 'Voice call'} · <Timer since={call.startedAt} />
+          </div>
+        </div>
+        <button onClick={hangUp} className="flex h-10 items-center gap-2 rounded-full bg-stop px-4 text-sm font-medium text-white transition hover:brightness-110">
+          <PhoneOff className="h-4 w-4" /> End
+        </button>
+      </div>
+      {deviceError && (
+        <button onClick={() => setDeviceError(null)} className="border-b border-stop/20 bg-stop/10 px-4 py-2.5 text-left text-xs leading-relaxed text-[#e8a49d]">
+          {deviceError} <span className="text-ink-400">Tap to hide.</span>
+        </button>
+      )}
+      {!showVideo && (
+        <div className="flex flex-col items-center gap-3 pt-10">
+          <Ripple>
+            <Avatar user={peer} size="xl" showStatus={false} />
+          </Ripple>
+          <div className="mt-6 font-display text-4xl">{peer.name}</div>
+        </div>
+      )}
+      <div className={showVideo ? 'min-h-0 flex-1' : 'mt-auto'}>
+        <PulseCallRoom
+          token={call.token}
+          serverUrl={call.serverUrl}
+          video={type === 'video'}
+          onLeave={hangUp}
+          onCameraChange={setCameraOn}
+          onDeviceError={setDeviceError}
+          style={{ height: showVideo ? '100%' : '220px' }}
+        />
+      </div>
+    </div>
+  );
+}
+
 /** Ringing, connecting and in-call screens, shown above the whole app */
 export function CallScreen() {
   const { call, notice, accept, reject, hangUp } = useCall();
@@ -41,42 +92,7 @@ export function CallScreen() {
   const { peer, type } = call;
   const TypeIcon = type === 'video' ? Video : Mic;
 
-  if (call.phase === 'active') {
-    return (
-      <div className="fixed inset-0 z-50 flex flex-col bg-ink-950">
-        <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3">
-          <Avatar user={peer} size="xs" showStatus={false} />
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-medium">{peer.name}</div>
-            <div className="flex items-center gap-1.5 text-xs text-ink-400">
-              <TypeIcon className="h-3 w-3" /> {type === 'video' ? 'Video call' : 'Voice call'} · <Timer since={call.startedAt} />
-            </div>
-          </div>
-          <button onClick={hangUp} className="flex h-10 items-center gap-2 rounded-full bg-stop px-4 text-sm font-medium text-white transition hover:brightness-110">
-            <PhoneOff className="h-4 w-4" /> End
-          </button>
-        </div>
-        {type === 'audio' && (
-          <div className="flex flex-col items-center gap-3 pt-10">
-            <Ripple>
-              <Avatar user={peer} size="xl" showStatus={false} />
-            </Ripple>
-            <div className="mt-6 font-display text-4xl">{peer.name}</div>
-          </div>
-        )}
-        <div className={type === 'audio' ? 'pulse-audio-room mt-auto' : 'min-h-0 flex-1'}>
-          <CallRoom
-            token={call.token}
-            serverUrl={call.serverUrl}
-            video={type === 'video'}
-            audio
-            onLeave={hangUp}
-            style={{ height: type === 'audio' ? '220px' : '100%' }}
-          />
-        </div>
-      </div>
-    );
-  }
+  if (call.phase === 'active') return <ActiveCall key={call.token} />;
 
   const incoming = call.phase === 'incoming';
   const status =

@@ -1,17 +1,18 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, CheckCheck, Clock, FileText, Paperclip, Phone, RotateCcw, SendHorizonal, Video } from 'lucide-react';
+import { ArrowLeft, Check, CheckCheck, Clock, FileText, Paperclip, Phone, PhoneIncoming, PhoneMissed, PhoneOutgoing, RotateCcw, SendHorizonal, Video } from 'lucide-react';
 import { useFileUrl, useReadBy } from '@wibechat/react';
 import { useRealtime } from '../context/RealtimeContext';
 import { useCall } from '../context/CallContext';
 import { useChatStatus } from '../context/ChatContext';
 import { ChatUnavailable } from '../components/Layout';
 import { Avatar } from '../components/Avatar';
-import { dayLabel, lastSeenText } from '../lib/format';
+import { dayLabel, duration, lastSeenText } from '../lib/format';
+import { api, type CallHistoryItem, type User } from '../lib/api';
 import { useWibeThread } from '../chat/wibeEngine';
 import { useLocalThread } from '../chat/localEngine';
 import type { ThreadData, UiAttachment, UiMessage } from '../chat/types';
-import type { User } from '../lib/api';
+
 
 function AttachmentBody({ att, url, open }: { att: UiAttachment; url: string | null; open: () => void }) {
   if (att.kind === 'image') {
@@ -86,8 +87,64 @@ function Bubble({ m, onRetry }: { m: UiMessage; onRetry: () => void }) {
   );
 }
 
+/** Calls with this person, refreshed whenever a call finishes */
+function useCallsWith(personId: string) {
+  const { call } = useCall();
+  const [calls, setCalls] = useState<CallHistoryItem[]>([]);
+  useEffect(() => {
+    if (call.phase !== 'idle') return;
+    const t = setTimeout(() => {
+      api<{ calls: CallHistoryItem[] }>(`/calls/history?with=${encodeURIComponent(personId)}`)
+        .then((r) => setCalls(r.calls))
+        .catch(() => undefined);
+    }, 400);
+    return () => clearTimeout(t);
+  }, [personId, call.phase]);
+  return calls;
+}
+
+function CallRow({ c, onCall }: { c: CallHistoryItem; onCall: () => void }) {
+  const missed = !c.outgoing && c.status !== 'completed';
+  const kind = c.type === 'video' ? 'video call' : 'voice call';
+  const label =
+    c.status === 'completed'
+      ? `${c.outgoing ? 'Outgoing' : 'Incoming'} ${kind}`
+      : missed
+        ? `Missed ${kind}`
+        : `${kind[0].toUpperCase()}${kind.slice(1)} · ${({ missed: 'No answer', rejected: 'Declined', cancelled: 'Cancelled', busy: 'Busy', unavailable: 'Offline' } as Record<string, string>)[c.status] ?? c.status}`;
+  const detail = c.status === 'completed' && c.duration ? duration(c.duration) : null;
+  const Icon = missed ? PhoneMissed : c.outgoing ? PhoneOutgoing : PhoneIncoming;
+  const time = new Date(c.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return (
+    <div className="flex justify-center py-1">
+      <button
+        onClick={onCall}
+        title="Call back"
+        className="flex items-center gap-2.5 rounded-full border border-white/[0.06] bg-ink-900 px-4 py-2 text-[13px] transition hover:border-white/[0.12]"
+      >
+        <Icon className={`h-3.5 w-3.5 ${missed ? 'text-[#d9786f]' : 'text-ink-400'}`} strokeWidth={1.8} />
+        <span className={missed ? 'text-[#d9786f]' : 'text-ink-300'}>{label}</span>
+        {detail && <span className="tabular-nums text-ink-400">· {detail}</span>}
+        <span className="text-[11px] tabular-nums text-ink-600">{time}</span>
+      </button>
+    </div>
+  );
+}
+
+type TimelineItem = { kind: 'msg'; ts: number; m: UiMessage } | { kind: 'call'; ts: number; c: CallHistoryItem };
+
 function ThreadView({ person, data }: { person: User; data: ThreadData }) {
   const { messages, loading, error, hasMore, loadMore, send, sendFile, retry, typing, notifyTyping, stopTyping, maxFileBytes } = data;
+  const { startCall } = useCall();
+  const calls = useCallsWith(person.id);
+  // Messages and calls in one timeline. While older messages are still unloaded, only show calls
+  // from the loaded period, so old calls don't pile up at the top.
+  const timeline: TimelineItem[] = [
+    ...messages.map((m) => ({ kind: 'msg' as const, ts: m.timestamp, m })),
+    ...calls
+      .map((c) => ({ kind: 'call' as const, ts: new Date(c.startedAt).getTime() / 1000, c }))
+      .filter((x) => !hasMore || (messages.length > 0 && x.ts >= messages[0].timestamp)),
+  ].sort((a, b) => a.ts - b.ts);
   const [text, setText] = useState('');
   const [sendError, setSendError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -102,7 +159,7 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
     if (stickToBottom.current) el.scrollTop = el.scrollHeight;
     else if (prevHeight.current) el.scrollTop += el.scrollHeight - prevHeight.current;
     prevHeight.current = el.scrollHeight;
-  }, [messages, typing]);
+  }, [messages, typing, calls]);
 
   useEffect(() => {
     stickToBottom.current = true;
@@ -139,24 +196,28 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
       <div ref={scrollRef} onScroll={onScroll} className="no-scrollbar min-h-0 flex-1 space-y-1.5 overflow-y-auto px-4 py-4">
         {loading && messages.length === 0 && <div className="py-10 text-center text-sm text-ink-400">Loading messages…</div>}
         {error && <div className="py-4 text-center text-sm text-red-300">{error}</div>}
-        {!loading && messages.length === 0 && !error && (
+        {!loading && timeline.length === 0 && !error && (
           <div className="flex flex-col items-center py-14 text-center">
             <Avatar user={person} size="lg" />
             <p className="mt-5 font-display text-2xl">Start chatting with {person.name.split(' ')[0]}</p>
             <p className="mt-1 text-sm text-ink-400">Say hello, or skip the typing and call.</p>
           </div>
         )}
-        {messages.map((m, i) => {
-          const prev = messages[i - 1];
-          const newDay = !prev || new Date(prev.timestamp * 1000).toDateString() !== new Date(m.timestamp * 1000).toDateString();
+        {timeline.map((item, i) => {
+          const prev = timeline[i - 1];
+          const newDay = !prev || new Date(prev.ts * 1000).toDateString() !== new Date(item.ts * 1000).toDateString();
           return (
-            <Fragment key={m.key}>
+            <Fragment key={item.kind === 'msg' ? item.m.key : `call-${item.c.id}`}>
               {newDay && (
                 <div className="py-3 text-center">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-600">{dayLabel(m.timestamp)}</span>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-600">{dayLabel(item.ts)}</span>
                 </div>
               )}
-              <Bubble m={m} onRetry={() => m.localId && retry(m.localId)} />
+              {item.kind === 'msg' ? (
+                <Bubble m={item.m} onRetry={() => item.m.localId && retry(item.m.localId)} />
+              ) : (
+                <CallRow c={item.c} onCall={() => startCall(person, item.c.type)} />
+              )}
             </Fragment>
           );
         })}
