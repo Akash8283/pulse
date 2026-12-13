@@ -146,8 +146,8 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
         </div>
       </div>
 
-      {error && <p className="rounded-xl border border-stop/30 bg-stop/10 px-4 py-3 text-sm text-[#e8a49d]">{error}</p>}
-      {saved && <p className="rounded-xl border border-go/30 bg-go/10 px-4 py-3 text-sm text-[#9fd0b6]">Profile saved.</p>}
+      {error && <p className="rounded-xl border border-stop/30 bg-stop/10 px-4 py-3 text-sm text-stop-soft">{error}</p>}
+      {saved && <p className="rounded-xl border border-go/30 bg-go/10 px-4 py-3 text-sm text-go-soft">Profile saved.</p>}
       <button className="btn-primary w-full" disabled={busy}>
         {busy ? 'Saving…' : onboarding ? 'Continue' : 'Save profile'}
       </button>

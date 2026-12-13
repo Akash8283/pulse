@@ -2,8 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* Dark (default). Values are "R G B" so Tailwind can add transparency. */
+:root,
+.force-dark {
   color-scheme: dark;
+  --fg: 243 239 232;
+  --ink-950: 13 12 11;
+  --ink-900: 21 20 18;
+  --ink-850: 27 26 23;
+  --ink-800: 35 33 30;
+  --ink-700: 48 45 41;
+  --ink-600: 75 71 66;
+  --ink-400: 142 137 129;
+  --ink-300: 184 178 168;
+  --brand-400: 220 193 150;
+  --brand-500: 201 164 106;
+  --brand-600: 168 133 79;
+  --go: 76 154 116;
+  --stop: 200 73 63;
+  --stop-soft: 217 120 111;
+  --go-soft: 159 208 182;
+}
+
+/* Light: warm paper surfaces, near-black ink */
+html.light {
+  color-scheme: light;
+  --fg: 26 24 21;
+  --ink-950: 248 245 240;
+  --ink-900: 240 236 229;
+  --ink-850: 233 228 220;
+  --ink-800: 224 218 209;
+  --ink-700: 208 201 190;
+  --ink-600: 160 153 143;
+  --ink-400: 110 104 96;
+  --ink-300: 74 69 63;
+  --brand-400: 150 112 56;
+  --brand-500: 176 136 72;
+  --brand-600: 140 105 52;
+  --go: 46 133 92;
+  --stop: 196 64 54;
+  --stop-soft: 184 70 60;
+  --go-soft: 40 120 82;
+}
+html.light .force-dark {
+  color-scheme: dark;
+  --fg: 243 239 232;
+  --ink-950: 13 12 11;
+  --ink-900: 21 20 18;
+  --ink-850: 27 26 23;
+  --ink-800: 35 33 30;
+  --ink-700: 48 45 41;
+  --ink-600: 75 71 66;
+  --ink-400: 142 137 129;
+  --ink-300: 184 178 168;
+  --brand-400: 220 193 150;
+  --brand-500: 201 164 106;
+  --go: 76 154 116;
+  --stop: 200 73 63;
+  --stop-soft: 217 120 111;
+}
+
+body {
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 html,
@@ -27,7 +87,7 @@ body {
     @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition duration-200 active:scale-[.985] disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-primary {
-    @apply btn bg-white text-ink-950 hover:bg-[#e6e0d6];
+    @apply btn bg-white text-ink-950 hover:opacity-90;
   }
   .btn-ghost {
     @apply btn border border-ink-700 bg-transparent text-ink-300 hover:border-ink-600 hover:text-white;

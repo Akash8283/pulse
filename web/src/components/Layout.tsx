@@ -4,6 +4,7 @@ import { useChatStatus } from '../context/ChatContext';
 import { useRealtime } from '../context/RealtimeContext';
 import { useWibeConversations } from '../chat/wibeEngine';
 import { useLocalConversations } from '../chat/localEngine';
+import { ThemeToggle } from './ThemeToggle';
 
 const WibeUnread = () => <Badge count={useWibeConversations().totalUnread} />;
 const LocalUnread = () => <Badge count={useLocalConversations().totalUnread} />;
@@ -66,7 +67,10 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <p className="mt-auto hidden px-1 text-[11px] leading-relaxed text-ink-600 lg:block">Chat, then call. Built on Wibe Chat.</p>
+        <ThemeToggle
+          withLabel
+          className="mt-auto flex items-center justify-center gap-3.5 rounded-xl px-3 py-3 text-[15px] text-ink-400 transition hover:bg-white/[0.03] hover:text-white lg:justify-start"
+        />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">

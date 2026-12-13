@@ -1,3 +1,5 @@
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
@@ -7,15 +9,18 @@ export default {
         sans: ['Geist', 'system-ui', 'sans-serif'],
         display: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
+      // Every colour comes from a CSS variable (see index.css), so light and dark themes swap them.
+      // "white" is the text colour and "ink" the surfaces: in light mode they simply trade places.
       colors: {
-        // Warm neutrals: near-black to stone. "white" is a soft paper white, never pure #fff.
-        white: '#f3efe8',
-        ink: { 950: '#0d0c0b', 900: '#151412', 850: '#1b1a17', 800: '#23211e', 700: '#302d29', 600: '#4b4742', 400: '#8e8981', 300: '#b8b2a8' },
-        // One accent: muted brass, used sparingly
-        brand: { 400: '#dcc196', 500: '#c9a46a', 600: '#a8854f' },
-        grape: { 400: '#dcc196', 500: '#c9a46a' },
-        go: '#4c9a74',
-        stop: '#c8493f',
+        white: v('fg'),
+        ink: { 950: v('ink-950'), 900: v('ink-900'), 850: v('ink-850'), 800: v('ink-800'), 700: v('ink-700'), 600: v('ink-600'), 400: v('ink-400'), 300: v('ink-300') },
+        brand: { 400: v('brand-400'), 500: v('brand-500'), 600: v('brand-600') },
+        grape: { 400: v('brand-400'), 500: v('brand-500') },
+        go: v('go'),
+        stop: v('stop'),
+        'stop-soft': v('stop-soft'),
+        'go-soft': v('go-soft'),
+        paper: '#f3efe8', // fixed light text, for words over photos
       },
       boxShadow: { glow: '0 1px 2px rgba(0,0,0,.4)' },
       keyframes: {

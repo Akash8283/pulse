@@ -14,7 +14,7 @@ function describe(c: CallHistoryItem): { text: string; tone: string } {
     const map = { missed: 'No answer', rejected: 'Declined', cancelled: 'Cancelled', busy: 'Busy', unavailable: 'Offline' } as const;
     return { text: map[c.status as keyof typeof map] ?? c.status, tone: 'text-ink-400' };
   }
-  return { text: c.status === 'rejected' ? 'Declined' : 'Missed', tone: 'text-[#d9786f]' };
+  return { text: c.status === 'rejected' ? 'Declined' : 'Missed', tone: 'text-stop-soft' };
 }
 
 export function Calls() {
@@ -62,7 +62,7 @@ export function Calls() {
                   <Avatar user={other} size="md" />
                 </Link>
                 <div className="min-w-0 flex-1">
-                  <div className={`truncate text-[15px] font-medium ${missedIncoming ? 'text-[#d9786f]' : ''}`}>{other.name}</div>
+                  <div className={`truncate text-[15px] font-medium ${missedIncoming ? 'text-stop-soft' : ''}`}>{other.name}</div>
                   <div className={`mt-0.5 flex items-center gap-1.5 text-xs ${tone}`}>
                     <DirIcon className="h-3.5 w-3.5" strokeWidth={1.6} />
                     {c.type === 'video' ? 'Video' : 'Voice'} · {text} · {shortTime(c.startedAt)}

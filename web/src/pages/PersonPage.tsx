@@ -50,7 +50,7 @@ export function PersonPage() {
           <button onClick={() => startCall(p, 'audio')} className="flex h-14 w-14 items-center justify-center rounded-full border border-ink-700 transition hover:border-ink-600 hover:bg-white/[0.04]" aria-label="Voice call">
             <Phone className="h-5 w-5" strokeWidth={1.6} />
           </button>
-          <button onClick={() => startCall(p, 'video')} className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink-950 transition hover:bg-[#e6e0d6]" aria-label="Video call">
+          <button onClick={() => startCall(p, 'video')} className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink-950 transition hover:opacity-90" aria-label="Video call">
             <Video className="h-5 w-5" strokeWidth={1.6} />
           </button>
         </div>

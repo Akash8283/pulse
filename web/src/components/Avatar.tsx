@@ -4,7 +4,7 @@ const sizes = { xs: 'h-8 w-8 text-xs', sm: 'h-11 w-11 text-sm', md: 'h-14 w-14 t
 const dots = { xs: 'h-2.5 w-2.5', sm: 'h-3 w-3', md: 'h-3.5 w-3.5', lg: 'h-5 w-5', xl: 'h-6 w-6' };
 
 // Quiet, warm tones for people without a photo
-const palette = ['bg-[#2c2824]', 'bg-[#25292a]', 'bg-[#2b2528]', 'bg-[#272a24]'];
+const palette = ['bg-ink-800', 'bg-ink-850', 'bg-ink-800/70', 'bg-ink-700/60'];
 
 export function initials(name: string) {
   return name

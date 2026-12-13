@@ -34,7 +34,7 @@ function ActiveCall() {
   const TypeIcon = type === 'video' || cameraOn ? Video : Mic;
   const showVideo = type === 'video' || cameraOn;
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-ink-950">
+    <div className="force-dark fixed inset-0 z-50 flex flex-col bg-ink-950 text-white">
       <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-3">
         <Avatar user={peer} size="xs" showStatus={false} />
         <div className="min-w-0 flex-1">
@@ -48,7 +48,7 @@ function ActiveCall() {
         </button>
       </div>
       {deviceError && (
-        <button onClick={() => setDeviceError(null)} className="border-b border-stop/20 bg-stop/10 px-4 py-2.5 text-left text-xs leading-relaxed text-[#e8a49d]">
+        <button onClick={() => setDeviceError(null)} className="border-b border-stop/20 bg-stop/10 px-4 py-2.5 text-left text-xs leading-relaxed text-stop-soft">
           {deviceError} <span className="text-ink-400">Tap to hide.</span>
         </button>
       )}
@@ -105,7 +105,7 @@ export function CallScreen() {
           : 'Calling…';
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-ink-950 px-6 py-8 sm:py-14">
+    <div className="force-dark fixed inset-0 z-50 flex flex-col items-center justify-between bg-ink-950 px-6 py-8 text-white sm:py-14">
       <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-ink-600">
         <TypeIcon className="h-3.5 w-3.5" strokeWidth={1.6} /> Pulse {type === 'video' ? 'video' : 'voice'} call
       </div>

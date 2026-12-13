@@ -23,7 +23,7 @@ function PersonCard({ person }: { person: User }) {
             {initials(person.name)}
           </div>
         )}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3.5 pt-12">
+        <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent p-3.5 pt-12 ${person.avatarUrl ? 'from-black/80 text-paper' : 'from-ink-900 text-white'}`}>
           <div className="flex items-center gap-1.5">
             <span className="truncate font-display text-[22px] leading-none">
               {person.name.split(' ')[0]}
@@ -31,7 +31,7 @@ function PersonCard({ person }: { person: User }) {
             </span>
             {person.online && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-go" />}
           </div>
-          <div className="mt-1.5 flex items-center gap-1 truncate text-[11px] text-white/60">
+          <div className={`mt-1.5 flex items-center gap-1 truncate text-[11px] ${person.avatarUrl ? 'text-paper/70' : 'text-ink-400'}`}>
             {person.city ? (
               <>
                 <MapPin className="h-3 w-3" /> {person.city}

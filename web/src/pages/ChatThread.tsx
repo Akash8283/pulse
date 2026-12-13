@@ -122,8 +122,8 @@ function CallRow({ c, onCall }: { c: CallHistoryItem; onCall: () => void }) {
         title="Call back"
         className="flex items-center gap-2.5 rounded-full border border-white/[0.06] bg-ink-900 px-4 py-2 text-[13px] transition hover:border-white/[0.12]"
       >
-        <Icon className={`h-3.5 w-3.5 ${missed ? 'text-[#d9786f]' : 'text-ink-400'}`} strokeWidth={1.8} />
-        <span className={missed ? 'text-[#d9786f]' : 'text-ink-300'}>{label}</span>
+        <Icon className={`h-3.5 w-3.5 ${missed ? 'text-stop-soft' : 'text-ink-400'}`} strokeWidth={1.8} />
+        <span className={missed ? 'text-stop-soft' : 'text-ink-300'}>{label}</span>
         {detail && <span className="tabular-nums text-ink-400">· {detail}</span>}
         <span className="text-[11px] tabular-nums text-ink-600">{time}</span>
       </button>
@@ -232,7 +232,7 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
         )}
       </div>
 
-      {sendError && <div className="border-t border-stop/20 bg-stop/10 px-4 py-2 text-center text-xs text-[#e8a49d]">{sendError}</div>}
+      {sendError && <div className="border-t border-stop/20 bg-stop/10 px-4 py-2 text-center text-xs text-stop-soft">{sendError}</div>}
       <form onSubmit={submit} className="flex items-end gap-2 border-t border-white/[0.06] bg-ink-950 px-3 py-3 md:px-6 md:py-4 pb-[max(.75rem,env(safe-area-inset-bottom))]">
         <button type="button" onClick={() => fileRef.current?.click()} className="icon-btn h-11 w-11 shrink-0" aria-label="Send a photo or file">
           <Paperclip className="h-5 w-5" strokeWidth={1.6} />
@@ -255,7 +255,7 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
           aria-label="Message"
           className="input max-h-32 min-h-[44px] flex-1 resize-none rounded-[22px] py-2.5"
         />
-        <button disabled={!text.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-ink-950 transition hover:bg-[#e6e0d6] disabled:bg-ink-800 disabled:text-ink-600" aria-label="Send">
+        <button disabled={!text.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-ink-950 transition hover:opacity-90 disabled:bg-ink-800 disabled:text-ink-600" aria-label="Send">
           <SendHorizonal className="h-[18px] w-[18px]" strokeWidth={1.8} />
         </button>
       </form>

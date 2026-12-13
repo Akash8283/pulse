@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const { login, register } = useAuth();
@@ -55,7 +56,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           <div><div className="font-display text-3xl text-white">Live</div>online status</div>
         </div>
       </aside>
-    <div className="mx-auto flex min-h-[100dvh] max-w-[400px] flex-col px-6 py-10 lg:max-w-[440px] lg:justify-center">
+    <div className="relative mx-auto flex min-h-[100dvh] max-w-[400px] flex-col px-6 py-10 lg:max-w-[440px] lg:justify-center">
+      <ThemeToggle className="icon-btn absolute right-4 top-8 lg:right-0" />
       <div className="flex items-center gap-2.5 lg:hidden">
         <img src="/pulse.svg" alt="" className="h-8 w-8 rounded-lg" />
         <span className="text-[15px] font-medium tracking-tight">Pulse</span>
@@ -108,7 +110,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
               autoComplete={isRegister ? 'new-password' : 'current-password'}
             />
           </div>
-          {error && <p className="rounded-xl border border-stop/30 bg-stop/10 px-4 py-3 text-sm text-[#e8a49d]">{error}</p>}
+          {error && <p className="rounded-xl border border-stop/30 bg-stop/10 px-4 py-3 text-sm text-stop-soft">{error}</p>}
           <button className="btn-primary !mt-6 w-full" disabled={busy}>
             {busy ? 'One moment…' : isRegister ? 'Create account' : 'Sign in'}
           </button>
