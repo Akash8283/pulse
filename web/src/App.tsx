@@ -20,6 +20,8 @@ function SignedInApp() {
         <CallProvider>
           <Routes>
             <Route path="/setup" element={<Setup />} />
+            {/* Just signed up: the sign-up page hands over to profile setup */}
+            <Route path="/register" element={<Navigate to="/setup" replace />} />
             <Route element={<Layout />}>
               <Route path="/" element={<Discover />} />
               <Route path="/u/:id" element={<PersonPage />} />

@@ -153,6 +153,33 @@ To try calls on one computer, sign up two accounts and open them in two differen
 
 ---
 
+## Testing
+
+End-to-end tests use **Playwright** (in `web/e2e`): 36 tests across the API, call signalling, and the website on a PC and a phone screen.
+
+| Suite | What it checks |
+|---|---|
+| `api.spec.ts` | Sign-up/sign-in validation, wrong-password message, protected routes, profile rules (18+, bio length, safe photo links), no password hashes in responses, call tokens only for people in the call, CORS, odd input never crashes the server |
+| `signalling.spec.ts` | Ringing, accept, decline, cancel, busy, offline, missed after 30 s, other tabs stop ringing, a call ends when someone closes their last tab, call log status and duration |
+| `ui.spec.ts` (PC + phone) | Sign-up → setup → Discover, show/hide password, layout (sidebar vs bottom tabs, nothing off-screen), light/dark remembered, profile save, Online filter, chat message arriving live in a second browser |
+| `calls.spec.ts` | **Real Wibe calls between two browsers** with a fake camera and mic: video call with video playing on both sides, voice call switching to video when the camera turns on, declined calls showing in both chats |
+
+Run them against a **test** API and database, never production:
+
+```bash
+# terminal 1: an API on port 4200 pointing at a test database
+cd server
+DATABASE_URL=<test database> PORT=4200 CLIENT_ORIGIN=http://localhost:5190 npm run dev
+
+# terminal 2
+cd web
+npx playwright install chromium   # first time only
+E2E_API_URL=http://localhost:4200 npm run test:e2e
+npx playwright show-report        # HTML report
+```
+
+---
+
 ## Deployment
 
 - **Web app → Vercel.** Root directory `web`, with `VITE_API_URL` set to the API address. `web/vercel.json` sends every page to `index.html`, so links like `/chats` work.

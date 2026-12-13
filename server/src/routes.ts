@@ -30,7 +30,11 @@ router.post('/auth/register', async (req, res) => {
 
   // Create the chat account now so the user can chat straight away. If Wibe Chat is
   // briefly unavailable, sign-up still works: /chat/login creates the account later.
-  await ensureChatUser(email, name).catch((err) => console.warn('Wibe createUser deferred:', err.message));
+  // Never let a slow chat service hold up sign-up: give it 5 seconds at most.
+  await Promise.race([
+    ensureChatUser(email, name),
+    new Promise((_, reject) => setTimeout(() => reject(new Error('timed out')), 5000)),
+  ]).catch((err) => console.warn('Wibe createUser deferred:', err.message));
   const user = await prisma.user.create({ data: { name, email, passwordHash: await bcrypt.hash(password, 10) } });
   res.status(201).json({ token: signToken(user.id), user: withPresence(toPublicUser(user)) });
 });

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import { api, SIGNED_OUT_EVENT, TOKEN_KEY, tokenStore, type User } from '../lib/api';
+import { api, ApiError, SIGNED_OUT_EVENT, TOKEN_KEY, tokenStore, type User } from '../lib/api';
 
 interface AuthValue {
   user: User | null;
@@ -21,10 +21,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
-    api<{ user: User }>('/me')
-      .then((r) => setUser(r.user))
-      .catch(() => tokenStore.set(null))
-      .finally(() => setLoading(false));
+    // Only a "not signed in" answer signs the user out. A network blip, the server waking
+    // up, or leaving the page mid-request keeps the sign-in and tries again.
+    let stopped = false;
+    let tries = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+    const load = () =>
+      api<{ user: User }>('/me')
+        .then((r) => {
+          if (stopped) return;
+          setUser(r.user);
+          setLoading(false);
+        })
+        .catch((err) => {
+          if (stopped) return;
+          if (err instanceof ApiError && (err.status === 401 || err.status === 404)) {
+            tokenStore.set(null);
+            setLoading(false);
+            return;
+          }
+          tries += 1;
+          timer = setTimeout(load, Math.min(1500 * tries, 8000));
+        });
+    load();
+    window.addEventListener('pagehide', stop);
+    return () => {
+      stop();
+      window.removeEventListener('pagehide', stop);
+    };
   }, []);
 
   useEffect(() => {
