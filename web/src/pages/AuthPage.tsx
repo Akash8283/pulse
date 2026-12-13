@@ -32,13 +32,36 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-[100dvh] max-w-[400px] flex-col px-6 py-10">
-      <div className="flex items-center gap-2.5">
+    <div className="min-h-[100dvh] lg:grid lg:grid-cols-[1.1fr_1fr]">
+      {/* PC only: a large, quiet editorial panel */}
+      <aside className="relative hidden flex-col justify-between overflow-hidden border-r border-white/[0.06] bg-ink-900 p-14 lg:flex">
+        <div className="flex items-center gap-3">
+          <img src="/pulse.svg" alt="" className="h-10 w-10 rounded-xl" />
+          <span className="text-lg font-medium tracking-tight">Pulse</span>
+        </div>
+        <div>
+          <p className="font-display text-[clamp(56px,6vw,92px)] leading-[0.92] tracking-[-0.02em]">
+            Talk first.
+            <br />
+            <em className="text-brand-400">Then</em> call.
+          </p>
+          <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-ink-400">
+            Meet people who are online right now. Chat in real time, and when it feels right, switch to a voice or video call.
+          </p>
+        </div>
+        <div className="flex gap-10 text-sm text-ink-400">
+          <div><div className="font-display text-3xl text-white">1:1</div>private chats</div>
+          <div><div className="font-display text-3xl text-white">HD</div>voice &amp; video</div>
+          <div><div className="font-display text-3xl text-white">Live</div>online status</div>
+        </div>
+      </aside>
+    <div className="mx-auto flex min-h-[100dvh] max-w-[400px] flex-col px-6 py-10 lg:max-w-[440px] lg:justify-center">
+      <div className="flex items-center gap-2.5 lg:hidden">
         <img src="/pulse.svg" alt="" className="h-8 w-8 rounded-lg" />
         <span className="text-[15px] font-medium tracking-tight">Pulse</span>
       </div>
 
-      <div className="flex flex-1 flex-col justify-center py-12">
+      <div className="flex flex-1 flex-col justify-center py-12 lg:flex-none lg:py-0">
         <h1 className="font-display text-[52px] leading-[0.95] tracking-[-0.02em]">
           {isRegister ? (
             <>
@@ -92,12 +115,13 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         </form>
       </div>
 
-      <p className="text-center text-sm text-ink-400">
+      <p className="text-center text-sm text-ink-400 lg:mt-10">
         {isRegister ? 'Already a member? ' : 'New to Pulse? '}
         <Link to={isRegister ? '/login' : '/register'} className="text-white underline decoration-ink-600 underline-offset-4 transition hover:decoration-white">
           {isRegister ? 'Sign in' : 'Create an account'}
         </Link>
       </p>
+    </div>
     </div>
   );
 }

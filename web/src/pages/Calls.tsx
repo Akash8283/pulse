@@ -35,7 +35,7 @@ export function Calls() {
   }, [call.phase]);
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-3xl">
       <PageHeader title="Calls" subtitle="Your recent voice and video calls" />
       {error && <p className="px-5 text-sm text-red-300">{error}</p>}
       {calls === null ? (
@@ -50,7 +50,7 @@ export function Calls() {
           <p className="mt-2 text-sm text-ink-400">Tap the phone or camera on anyone's profile to call them.</p>
         </div>
       ) : (
-        <ul className="divide-y divide-white/[0.05] px-5">
+        <ul className="divide-y divide-white/[0.05] px-5 md:px-8">
           {calls.map((c) => {
             const other = person(c.other.id) ?? c.other;
             const { text, tone } = describe(c);

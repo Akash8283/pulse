@@ -83,7 +83,7 @@ export function Discover() {
     <div>
       <PageHeader title="Discover" subtitle="People you can talk to right now" />
       {onlineCount > 0 && (
-        <div className="no-scrollbar flex gap-4 overflow-x-auto px-5 pb-4">
+        <div className="no-scrollbar flex gap-4 overflow-x-auto px-5 pb-4 md:px-8">
           {people
             .filter((p) => p.online)
             .map((p) => (
@@ -96,7 +96,7 @@ export function Discover() {
             ))}
         </div>
       )}
-      <div className="no-scrollbar flex gap-2 overflow-x-auto px-5 pb-4">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto px-5 pb-4 md:px-8 md:pb-6">
         {filters.map(([value, label]) => (
           <button key={value} onClick={() => setFilter(value)} className={`chip shrink-0 ${filter === value ? 'chip-on' : ''}`}>
             {label}
@@ -105,7 +105,7 @@ export function Discover() {
       </div>
 
       {peopleLoading ? (
-        <div className="grid grid-cols-2 gap-3 px-5">
+        <div className="grid grid-cols-2 gap-3 px-5 sm:grid-cols-3 md:gap-4 md:px-8 lg:grid-cols-4 2xl:grid-cols-5">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="aspect-[4/5] animate-pulse rounded-2xl bg-ink-900" />
           ))}
@@ -115,7 +115,7 @@ export function Discover() {
           {people.length === 0 ? 'No one else is here yet. Invite a friend to try Pulse with you.' : 'No one matches this filter right now.'}
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 px-5 pb-6">
+        <div className="grid grid-cols-2 gap-3 px-5 pb-6 sm:grid-cols-3 md:gap-4 md:px-8 md:pb-10 lg:grid-cols-4 2xl:grid-cols-5">
           {shown.map((p) => (
             <PersonCard key={p.id} person={p} />
           ))}

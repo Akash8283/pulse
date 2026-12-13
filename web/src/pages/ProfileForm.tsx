@@ -70,7 +70,7 @@ export function ProfileForm({ onboarding = false }: { onboarding?: boolean }) {
   }
 
   return (
-    <form onSubmit={submit} className="space-y-7 px-5 pb-12">
+    <form onSubmit={submit} className="space-y-7 px-5 pb-12 md:px-8">
       <div className="flex flex-col items-center gap-3 pt-2">
         <button type="button" onClick={() => fileRef.current?.click()} className="group relative" aria-label="Change photo">
           <Avatar user={{ name: form.name || '?', avatarUrl: form.avatarUrl }} size="lg" showStatus={false} />

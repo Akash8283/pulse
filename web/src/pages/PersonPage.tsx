@@ -19,7 +19,7 @@ export function PersonPage() {
   }
 
   return (
-    <div className="pb-10">
+    <div className="mx-auto w-full max-w-2xl pb-10">
       <div className="relative h-28">
         <button onClick={() => navigate(-1)} className="icon-btn absolute left-3 top-5" aria-label="Back">
           <ArrowLeft className="h-5 w-5" />

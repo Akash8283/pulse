@@ -67,7 +67,7 @@ function Bubble({ m, onRetry }: { m: UiMessage; onRetry: () => void }) {
   return (
     <div className={`flex ${m.mine ? 'justify-end' : 'justify-start'}`}>
       <div
-        className={`max-w-[78%] rounded-[20px] px-3.5 py-2 text-[15px] leading-snug ${
+        className={`max-w-[78%] rounded-[20px] md:max-w-[min(70%,560px)] px-3.5 py-2 text-[15px] leading-snug ${
           m.mine ? 'rounded-br-md bg-white text-ink-950' : 'rounded-bl-md border border-white/[0.06] bg-ink-850 text-white'
         } ${m.failed ? 'opacity-60' : ''}`}
       >
@@ -193,7 +193,7 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
 
   return (
     <>
-      <div ref={scrollRef} onScroll={onScroll} className="no-scrollbar min-h-0 flex-1 space-y-1.5 overflow-y-auto px-4 py-4">
+      <div ref={scrollRef} onScroll={onScroll} className="no-scrollbar min-h-0 flex-1 space-y-1.5 overflow-y-auto px-4 py-4 md:px-8 md:py-6">
         {loading && messages.length === 0 && <div className="py-10 text-center text-sm text-ink-400">Loading messages…</div>}
         {error && <div className="py-4 text-center text-sm text-red-300">{error}</div>}
         {!loading && timeline.length === 0 && !error && (
@@ -233,7 +233,7 @@ function ThreadView({ person, data }: { person: User; data: ThreadData }) {
       </div>
 
       {sendError && <div className="border-t border-stop/20 bg-stop/10 px-4 py-2 text-center text-xs text-[#e8a49d]">{sendError}</div>}
-      <form onSubmit={submit} className="flex items-end gap-2 border-t border-white/[0.06] bg-ink-950 px-3 py-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
+      <form onSubmit={submit} className="flex items-end gap-2 border-t border-white/[0.06] bg-ink-950 px-3 py-3 md:px-6 md:py-4 pb-[max(.75rem,env(safe-area-inset-bottom))]">
         <button type="button" onClick={() => fileRef.current?.click()} className="icon-btn h-11 w-11 shrink-0" aria-label="Send a photo or file">
           <Paperclip className="h-5 w-5" strokeWidth={1.6} />
         </button>
@@ -279,12 +279,12 @@ export function ChatThread() {
   const { engine } = useChatStatus();
   const p = person(id!);
 
-  if (!p) return <div className="p-10 text-center text-sm text-ink-400">{peopleLoading ? 'Loading…' : 'This person is not available.'}</div>;
+  if (!p) return <div className="flex-1 p-10 text-center text-sm text-ink-400">{peopleLoading ? 'Loading…' : 'This person is not available.'}</div>;
 
   return (
-    <div className="fixed inset-0 z-20 mx-auto flex max-w-lg flex-col border-x border-white/[0.05] bg-ink-950">
-      <header className="flex items-center gap-2 border-b border-white/[0.06] bg-ink-950 px-2 py-2.5">
-        <button onClick={() => navigate(-1)} className="icon-btn" aria-label="Back">
+    <div className="fixed inset-0 z-20 flex flex-col bg-ink-950 md:static md:z-auto md:h-full md:min-w-0 md:flex-1">
+      <header className="flex items-center gap-2 border-b border-white/[0.06] bg-ink-950 px-2 py-2.5 md:px-5 md:py-3.5">
+        <button onClick={() => navigate('/chats')} className="icon-btn md:hidden" aria-label="Back">
           <ArrowLeft className="h-5 w-5" strokeWidth={1.6} />
         </button>
         <button onClick={() => navigate(`/u/${p.id}`)} className="flex min-w-0 flex-1 items-center gap-3 text-left">

@@ -6,7 +6,7 @@ import { ProfileForm } from './ProfileForm';
 export function Me() {
   const { user, logout } = useAuth();
   return (
-    <div>
+    <div className="mx-auto w-full max-w-2xl">
       <PageHeader
         title="Profile"
         subtitle={user!.email}
@@ -23,7 +23,7 @@ export function Me() {
 
 export function Setup() {
   return (
-    <div className="mx-auto max-w-lg">
+    <div className="mx-auto max-w-2xl">
       <PageHeader title="About you" subtitle="A photo and a few details make it easier to say hi." />
       <ProfileForm onboarding />
     </div>
